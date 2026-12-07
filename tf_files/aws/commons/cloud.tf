@@ -43,6 +43,8 @@ module "cdis_vpc" {
   send_logs_to_csoc              = var.send_logs_to_csoc
   commons_log_retention          = var.commons_log_retention
   ha_squid_single_instance       = var.ha_squid_single_instance
+  squid_refresh_enabled          = var.squid_refresh_enabled
+  squid_refresh_schedule         = var.squid_refresh_schedule
   force_delete_bucket            = var.force_delete_bucket
   enable_key_rotation            = var.enable_key_rotation
   availability_zones             = var.availability_zones

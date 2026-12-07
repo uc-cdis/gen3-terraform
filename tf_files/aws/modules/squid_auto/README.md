@@ -57,6 +57,10 @@ There are mandatory variables, and there are a few other optionals that are set 
 | squid_instance_drive_size | Volume size for the root partition  | integer | 8 |
 | extra_vars | Additional information to be bassed on the bootstrap script | list | ["squid_image=master"] |
 | deploy_ha_squid | If to deploy this module | boolean | true |
+| squid_refresh_enabled | Weekly instance refresh so nodes relaunch on the latest golden AMI (`ssm_parameter_name`) | boolean | true |
+| squid_refresh_schedule | EventBridge Scheduler expression for the refresh | string | cron(0 6 ? * SUN *) |
+| squid_refresh_timezone | Timezone for the schedule | string | America/Chicago |
+| squid_refresh_instance_warmup | Seconds a new node gets to bootstrap before the next is replaced | integer | 600 |
 
 ### 5. Output
 

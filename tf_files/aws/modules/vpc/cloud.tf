@@ -32,6 +32,8 @@ module "squid-auto" {
   slack_webhook                  = var.slack_webhook
   fips                           = var.fips
   ha_squid_single_instance       = var.ha_squid_single_instance 
+  squid_refresh_enabled          = var.squid_refresh_enabled
+  squid_refresh_schedule         = var.squid_refresh_schedule
   ssh_keys_repo                  = var.squid_ssh_keys_repo
   ssh_admin_keys_file            = var.squid_ssh_admin_keys_file
   ssh_user_keys_file             = var.squid_ssh_user_keys_file
