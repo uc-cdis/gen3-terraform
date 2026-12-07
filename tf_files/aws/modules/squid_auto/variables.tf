@@ -143,3 +143,23 @@ variable "ha_squid_single_instance" {
   description = "If true, deploy a single instance of squid instead in an autoscaling group"
   default     = false
 }
+
+variable "squid_refresh_enabled" {
+  description = "Run a scheduled instance refresh so squid nodes are replaced with the latest golden AMI (requires ssm_parameter_name to point at the golden AMI parameter)"
+  default     = true
+}
+
+variable "squid_refresh_schedule" {
+  description = "EventBridge Scheduler expression for the squid instance refresh"
+  default     = "cron(0 6 ? * SUN *)"
+}
+
+variable "squid_refresh_timezone" {
+  description = "Timezone for squid_refresh_schedule"
+  default     = "America/Chicago"
+}
+
+variable "squid_refresh_instance_warmup" {
+  description = "Seconds a new squid node gets to bootstrap before the refresh replaces the next one"
+  default     = 600
+}

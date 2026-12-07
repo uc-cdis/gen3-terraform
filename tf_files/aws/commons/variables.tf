@@ -1292,3 +1292,13 @@ variable "slack_webhook_secret_name" {
   type        = string
   default     = null
 }
+
+variable "squid_refresh_enabled" {
+  description = "Rotate squid nodes weekly onto the latest golden AMI via a scheduled ASG instance refresh"
+  default     = true
+}
+
+variable "squid_refresh_schedule" {
+  description = "EventBridge Scheduler expression (America/Chicago) for the squid instance refresh"
+  default     = "cron(0 6 ? * SUN *)"
+}

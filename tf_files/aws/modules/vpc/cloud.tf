@@ -31,6 +31,8 @@ module "squid-auto" {
   slack_webhook                  = var.slack_webhook
   fips                           = var.fips
   ha_squid_single_instance       = var.ha_squid_single_instance 
+  squid_refresh_enabled          = var.squid_refresh_enabled
+  squid_refresh_schedule         = var.squid_refresh_schedule
 }
 
 module "data-bucket" {
